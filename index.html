@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5×5 Latin Square — DMAT Reasoning Practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sheet-frame">
+
+  <!-- ============================= HEADER ============================= -->
+  <header class="masthead" role="banner">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">⬚</span>
+        <div class="brand-text">
+          <p class="brand-kicker">DMAT Reasoning Practice</p>
+          <h1 class="brand-title">5×5 Latin Square</h1>
+        </div>
+      </div>
+      <div class="masthead-meta">
+        <span class="form-code" id="formCode">FORM No. —</span>
+        <button class="btn btn-ghost btn-small" id="homeBtn" aria-label="Return to home screen">Home</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" role="main">
+
+    <!-- ============================= HOME SCREEN ============================= -->
+    <section id="screen-home" class="screen active" aria-labelledby="homeHeading">
+      <div class="card intro-card">
+        <p class="eyebrow">Section Reasoning · Latin Square Logic</p>
+        <h2 id="homeHeading">Choose your challenge</h2>
+        <p class="intro-copy">Every square is generated fresh and checked for a single, provable answer before it's shown to you — no guessing, no repeats.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="section-label">Select difficulty</h3>
+        <div class="difficulty-grid" id="difficultyGrid" role="radiogroup" aria-label="Difficulty level">
+          <!-- populated by JS -->
+        </div>
+
+        <div class="start-row">
+          <button class="btn btn-primary btn-large" id="startPracticeBtn">Start Practice</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-label">Timed tests</h3>
+        <div class="test-mode-grid">
+          <button class="mode-card" id="fortyQBtn">
+            <span class="mode-card-title">40-Question Test</span>
+            <span class="mode-card-desc">Full DMAT-style set. Progressive difficulty, timed, scored at the end.</span>
+          </button>
+          <button class="mode-card" id="quickTestBtn">
+            <span class="mode-card-title">Quick Test</span>
+            <span class="mode-card-desc">10 mixed-difficulty questions, timed.</span>
+          </button>
+          <button class="mode-card" id="customBtn">
+            <span class="mode-card-title">Custom Practice</span>
+            <span class="mode-card-desc">Choose question count, difficulty and timer.</span>
+          </button>
+          <button class="mode-card" id="progressiveBtn">
+            <span class="mode-card-title">Progressive Mode</span>
+            <span class="mode-card-desc">Start at Beginner and level up automatically as you improve.</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-label">Your statistics</h3>
+        <div class="stats-grid" id="statsGrid" aria-live="polite">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CUSTOM MODAL ============================= -->
+    <section id="screen-custom" class="screen" aria-labelledby="customHeading">
+      <div class="card">
+        <h2 id="customHeading">Custom Practice</h2>
+        <div class="custom-field">
+          <label for="customCount">Number of questions</label>
+          <select id="customCount">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            <option value="40">40</option>
+          </select>
+        </div>
+        <div class="custom-field">
+          <label for="customDifficulty">Difficulty</label>
+          <select id="customDifficulty">
+            <option value="beginner">Beginner</option>
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+            <option value="veryhard">Very Hard</option>
+            <option value="mixed">Mixed</option>
+          </select>
+        </div>
+        <div class="custom-field custom-field-row">
+          <label for="customTimer">Timer</label>
+          <button class="toggle" id="customTimer" role="switch" aria-checked="true">
+            <span class="toggle-knob"></span>
+          </button>
+        </div>
+        <div class="start-row">
+          <button class="btn btn-ghost" id="customCancelBtn">Cancel</button>
+          <button class="btn btn-primary" id="customStartBtn">Start</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= QUESTION SCREEN ============================= -->
+    <section id="screen-question" class="screen" aria-labelledby="questionHeading">
+      <div class="card question-card">
+
+        <div class="question-topbar">
+          <div class="question-id">
+            <span id="questionHeading" class="question-number">Question 01</span>
+            <span class="difficulty-pill" id="difficultyPill">Difficulty: —</span>
+          </div>
+          <div class="timer-wrap">
+            <button class="btn btn-ghost btn-small" id="pauseBtn" aria-label="Pause timer" title="Pause">⏸</button>
+            <span class="timer" id="timerDisplay">⏱ 03:00</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-label" id="progressLabel">Question 1 of 10</p>
+
+        <div class="grid-toolbar">
+          <button class="btn btn-ghost btn-solver-toggle" id="solverToggleBtn" type="button" aria-pressed="false">
+            <span aria-hidden="true">🧩</span>
+            <span id="solverToggleLabel">Difficult? Let's solve the full table</span>
+            <span class="solver-recommend-badge" id="solverRecommendBadge" hidden>recommended</span>
+          </button>
+        </div>
+
+        <div class="grid-wrap" id="gridWrap">
+          <div class="grid-pane">
+            <p class="grid-pane-label">
+              <span id="gridPaneLabel">Puzzle</span>
+              <button class="btn btn-ghost btn-tiny" id="solverClearBtn" type="button" hidden>Clear</button>
+            </p>
+            <div class="latin-grid" id="latinGrid" role="table" aria-label="5 by 5 Latin square puzzle">
+              <!-- populated by JS -->
+            </div>
+            <p class="solver-hint" id="solverHint" hidden>Fill in every box so each row and column has A–E exactly once. Solving the dashed cell sets your answer automatically.</p>
+          </div>
+        </div>
+
+        <div class="answer-block">
+          <p class="answer-prompt">Which letter belongs in the <span class="qmark-inline">?</span> cell?</p>
+          <div class="omr-row" id="omrRow" role="radiogroup" aria-label="Answer choices">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <div class="feedback-panel" id="feedbackPanel" hidden aria-live="polite">
+          <p class="feedback-status" id="feedbackStatus"></p>
+          <p class="feedback-explanation" id="feedbackExplanation"></p>
+        </div>
+
+        <div class="question-actions">
+          <button class="btn btn-primary btn-large" id="submitBtn">Submit Answer</button>
+          <button class="btn btn-primary btn-large" id="nextBtn" hidden>Next Question →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= RESULTS SCREEN ============================= -->
+    <section id="screen-results" class="screen" aria-labelledby="resultsHeading">
+      <div class="card results-card">
+        <p class="eyebrow">Test Complete</p>
+        <h2 id="resultsHeading">Your results</h2>
+
+        <div class="score-hero">
+          <span class="score-hero-value" id="scoreValue">0 / 0</span>
+          <span class="score-hero-label">Score</span>
+        </div>
+
+        <div class="results-grid" id="resultsGrid">
+          <!-- populated by JS -->
+        </div>
+
+        <div class="start-row results-actions">
+          <button class="btn btn-ghost" id="reviewBtn">Review Answers</button>
+          <button class="btn btn-ghost" id="practiceAgainBtn">Practice Again</button>
+          <button class="btn btn-ghost" id="newTestBtn">New Test</button>
+          <button class="btn btn-primary" id="resultsHomeBtn">Home</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= REVIEW SCREEN ============================= -->
+    <section id="screen-review" class="screen" aria-labelledby="reviewHeading">
+      <div class="card">
+        <div class="review-header">
+          <h2 id="reviewHeading">Review Answers</h2>
+          <button class="btn btn-ghost btn-small" id="reviewBackBtn">Back to Results</button>
+        </div>
+        <div id="reviewList" class="review-list">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <p>Runs entirely in your browser. No data leaves this device.</p>
+  </footer>
+</div>
+
+<div class="toast" id="levelUpToast" hidden>
+  <p class="toast-title">Level Up! 🔥</p>
+  <p class="toast-body" id="levelUpBody"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
